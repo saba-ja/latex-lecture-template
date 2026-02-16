@@ -1,0 +1,15 @@
+**/*.aux
+**/*.fdb_latexmk
+**/*.fls
+**/*.log
+**/*.nav
+**/*.out
+**/*.snm
+**/*.pdf
+!lecture.pdf
+**/*.gz
+**/*.toc
+**/*.vrb
+**/*.xdv
+**/.claude
+**/.vscode

@@ -1,0 +1,66 @@
+%-------------------------------------------------------------------------------
+% Darkboard Beamer Outer Theme
+% Inspired by the (Unofficial) University of Manchester Beamer Theme
+% by Andrew Mundy <andrew.mundy@cs.man.ac.uk>
+%
+% Adapted by: Saba Janamian
+% Date: 2/16/2026
+%-------------------------------------------------------------------------------
+
+\mode<presentation>
+
+%% Margins
+\setbeamersize{
+  text margin left=1cm,
+  text margin right=1cm,
+}
+
+%% No navigation symbols
+\defbeamertemplate*{navigation symbols}{darkboard}{}
+
+%% Frame title
+\defbeamertemplate*{frametitle}{darkboard}{%
+  \vskip.75cm%
+  \usebeamercolor[fg]{frametitle}\usebeamerfont{frametitle}%
+    \insertframetitle\par%
+  \usebeamercolor[fg]{framesubtitle}\usebeamerfont{framesubtitle}%
+    \insertframesubtitle%
+}
+
+%% Footer with optional frame numbering
+\newlength{\db@footerpos}
+\setlength{\db@footerpos}{\paperwidth}
+\addtolength{\db@footerpos}{-1em}
+
+\defbeamertemplate*{footline}{darkboard}{%
+  \ifnum\c@framenumber>0\relax%
+    \hskip1em%
+    \pgftext[base, left, at=\pgfpoint{1em}{1em}]{%
+      \usebeamercolor[fg]{footline}%
+      \usebeamerfont{footline}%
+      \insertshortauthor%
+      \ifx\insertshortinstitute\empty\else%
+        ~--~\insertshortinstitute%
+      \fi%
+    }%
+    \ifbeamer@framenumber%
+      \pgftext[base, right, at=\pgfpoint{\db@footerpos}{1em}]{%
+        \usebeamercolor[fg]{footline}%
+        \usebeamerfont{footline}%
+        \insertframenumber{}%
+        \ifbeamer@totalframenumber%
+          /\inserttotalframenumber%
+        \fi%
+      }%
+    \fi%
+  \fi%
+}
+
+%% Background canvas — dark on every frame
+\defbeamertemplate*{background canvas}{darkboard}{%
+  \begin{tikzpicture}
+    \fill[dbBg] (0,0) rectangle (\paperwidth,\paperheight);
+  \end{tikzpicture}%
+}
+
+\mode<all>

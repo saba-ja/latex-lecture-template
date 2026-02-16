@@ -1,0 +1,37 @@
+%-------------------------------------------------------------------------------
+% Darkboard Beamer Inner Theme
+% Inspired by the (Unofficial) University of Manchester Beamer Theme
+% by Andrew Mundy <andrew.mundy@cs.man.ac.uk>
+%
+% Adapted by: Saba Janamian
+% Date: 2/16/2026
+%-------------------------------------------------------------------------------
+
+\mode<presentation>
+
+\RequirePackage{pgfcore}
+
+%% Itemize bullets
+\defbeamertemplate*{itemize item}{darkboard}{$\bullet$}
+\defbeamertemplate*{itemize subitem}{darkboard}{\textendash}
+\defbeamertemplate*{itemize subsubitem}{darkboard}{\textendash}
+
+%% Title page
+\defbeamertemplate*{title page}{darkboard}{%
+  \vskip1.5cm%
+  \centering%
+  %% Institute (university) at top
+  \usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par%
+  \vskip.75\baselineskip%
+  %% Subtitle (course name / topic) below institute
+  \usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par%
+  \vskip1\baselineskip%
+  %% Main title — large, coral
+  \usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par%
+  \vskip1\baselineskip%
+  %% Author
+  \usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par%
+  \vfill%
+}
+
+\mode<all>

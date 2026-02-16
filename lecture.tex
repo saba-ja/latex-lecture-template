@@ -1,0 +1,152 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme[framenumber, totalframenumber]{darkboard}
+\usepackage{amsmath, amssymb}
+\usepackage{listings}
+
+%-------------------------------------------------------------------------------
+%% Code listing style for dark background
+%-------------------------------------------------------------------------------
+\lstset{
+  basicstyle=\ttfamily\small\color{white},
+  keywordstyle=\color{dbBlueC}\bfseries,
+  commentstyle=\color{dbGreyC}\itshape,
+  stringstyle=\color{dbGreenC},
+  backgroundcolor=\color{dbGreyE},
+  frame=single,
+  rulecolor=\color{dbGreyC},
+  showstringspaces=false,
+  tabsize=2,
+}
+
+%-------------------------------------------------------------------------------
+%% Presentation metadata
+%-------------------------------------------------------------------------------
+\institute{University Name}
+\subtitle{Course Code -- Semester}
+\title{Lecture Title}
+\author{Instructor Name}
+\date{\today}
+
+\begin{document}
+
+\frame[plain]{\titlepage}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+%-------------------------------------------------------------------------------
+% Introduction
+%-------------------------------------------------------------------------------
+\section{Introduction}
+
+\begin{frame}{Motivation}
+  \begin{itemize}
+    \item First key point about the topic
+    \item Second key point
+    \begin{itemize}
+      \item Supporting detail
+      \item Another detail
+    \end{itemize}
+    \item Third key point
+  \end{itemize}
+\end{frame}
+
+%-------------------------------------------------------------------------------
+% Main Content
+%-------------------------------------------------------------------------------
+\section{Main Content}
+
+\begin{frame}{Definitions}
+  \begin{definition}
+    Let $f: \mathbb{R} \to \mathbb{R}$ be a function. We say $f$ is
+    \alert{continuous} at $a$ if
+    \[
+      \lim_{x \to a} f(x) = f(a).
+    \]
+  \end{definition}
+\end{frame}
+
+\begin{frame}{Key Result}
+  \begin{theorem}
+    If $f$ is continuous on $[a,b]$, then
+    \[
+      \int_a^b f'(x)\, dx = f(b) - f(a).
+    \]
+  \end{theorem}
+
+  \begin{proof}
+    Left as an exercise.
+  \end{proof}
+\end{frame}
+
+\begin{frame}[fragile]{Code Example}
+  \begin{lstlisting}[language=Python]
+  def hello(name):
+      """Greet someone."""
+      print(f"Hello, {name}!")
+
+  hello("World")
+  \end{lstlisting}
+\end{frame}
+
+%-------------------------------------------------------------------------------
+% Summary
+%-------------------------------------------------------------------------------
+\section{Summary}
+
+\begin{frame}{Summary}
+  \begin{enumerate}
+    \item We introduced the main concepts
+    \item We proved the key result
+    \item Next lecture: applications
+  \end{enumerate}
+
+  \bigskip
+  \centering
+  \textcolor{dbBlueC}{\Large Questions?}
+\end{frame}
+
+%-------------------------------------------------------------------------------
+% Color Reference
+%-------------------------------------------------------------------------------
+
+%% Helper: colored box with vertically centered label
+\newcommand{\cbox}[2]{%
+  \colorbox{#1}{\makebox[0.95cm][c]{\vphantom{Ag}\tiny\color{white}\textsf{#2}}}%
+  \hspace{0.5pt}%
+}
+\newcommand{\csbox}[2]{%
+  \colorbox{#1}{\makebox[0.85cm][c]{\vphantom{Ag}\fontsize{4}{5}\selectfont\color{white}\textsf{#2}}}%
+  \hspace{0.5pt}%
+}
+
+\begin{frame}{Color Reference}
+\centering\scriptsize
+\begin{tabular}{@{}l@{\hskip4pt}l@{\hskip1pt}l@{\hskip1pt}l@{\hskip1pt}l@{\hskip1pt}l@{}}
+  & \textsf{E} & \textsf{D} & \textsf{C} & \textsf{B} & \textsf{A} \\[1pt]
+  \textsf{Blue}   & \cbox{dbBlueE}{BlueE}   & \cbox{dbBlueD}{BlueD}   & \cbox{dbBlueC}{BlueC}   & \cbox{dbBlueB}{BlueB}   & \cbox{dbBlueA}{BlueA}   \\[1pt]
+  \textsf{Teal}   & \cbox{dbTealE}{TealE}   & \cbox{dbTealD}{TealD}   & \cbox{dbTealC}{TealC}   & \cbox{dbTealB}{TealB}   & \cbox{dbTealA}{TealA}   \\[1pt]
+  \textsf{Green}  & \cbox{dbGreenE}{GreenE} & \cbox{dbGreenD}{GreenD} & \cbox{dbGreenC}{GreenC} & \cbox{dbGreenB}{GreenB} & \cbox{dbGreenA}{GreenA} \\[1pt]
+  \textsf{Yellow} & \cbox{dbYellowE}{YellowE}& \cbox{dbYellowD}{YellowD}& \cbox{dbYellowC}{YellowC}& \cbox{dbYellowB}{YellowB}& \cbox{dbYellowA}{YellowA}\\[1pt]
+  \textsf{Gold}   & \cbox{dbGoldE}{GoldE}   & \cbox{dbGoldD}{GoldD}   & \cbox{dbGoldC}{GoldC}   & \cbox{dbGoldB}{GoldB}   & \cbox{dbGoldA}{GoldA}   \\[1pt]
+  \textsf{Red}    & \cbox{dbRedE}{RedE}     & \cbox{dbRedD}{RedD}     & \cbox{dbRedC}{RedC}     & \cbox{dbRedB}{RedB}     & \cbox{dbRedA}{RedA}     \\[1pt]
+  \textsf{Maroon} & \cbox{dbMaroonE}{MaroonE}& \cbox{dbMaroonD}{MaroonD}& \cbox{dbMaroonC}{MaroonC}& \cbox{dbMaroonB}{MaroonB}& \cbox{dbMaroonA}{MaroonA}\\[1pt]
+  \textsf{Purple} & \cbox{dbPurpleE}{PurpleE}& \cbox{dbPurpleD}{PurpleD}& \cbox{dbPurpleC}{PurpleC}& \cbox{dbPurpleB}{PurpleB}& \cbox{dbPurpleA}{PurpleA}\\[1pt]
+  \textsf{Grey}   & \cbox{dbGreyE}{GreyE}   & \cbox{dbGreyD}{GreyD}   & \cbox{dbGreyC}{GreyC}   & \cbox{dbGreyB}{GreyB}   & \cbox{dbGreyA}{GreyA}   \\
+\end{tabular}
+
+\vskip4pt
+\csbox{dbOrange}{Orange}
+\csbox{dbPink}{Pink}
+\csbox{dbLightPink}{LtPink}
+\csbox{dbCoral}{Coral}
+\csbox{dbCyan}{Cyan}
+\csbox{dbSkyBlue}{SkyBlue}
+\csbox{dbLime}{Lime}
+\csbox{dbLavender}{Lavndr}
+\csbox{dbGreyBrown}{GryBrn}
+\csbox{dbDarkBrown}{DkBrn}
+\csbox{dbLightBrown}{LtBrn}
+\end{frame}
+\end{document}
